@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>譜読みトレーニング(両手)</title>
+<style>html,body{margin:0;background:#f4f6f9}</style>
+</head>
+<body>
+<style>
+#grand-staff-trainer-ranges *{box-sizing:border-box}#grand-staff-trainer-ranges{font:16px system-ui,sans-serif;margin:0;background:#f4f6f9;color:#202a38}#grand-staff-trainer-ranges main{max-width:720px;margin:auto;padding:16px}#grand-staff-trainer-ranges h1{font-size:23px;margin:0 0 4px}#grand-staff-trainer-ranges small{color:#667085}#grand-staff-trainer-ranges .tabs,#grand-staff-trainer-ranges .settings,#grand-staff-trainer-ranges .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}#grand-staff-trainer-ranges button,#grand-staff-trainer-ranges select,#grand-staff-trainer-ranges input{font:inherit;color:inherit;background:white;border:1px solid #cbd2dc;border-radius:9px;padding:12px;min-width:0}#grand-staff-trainer-ranges button{cursor:var(--cursor-interaction, pointer)}#grand-staff-trainer-ranges button.active,#grand-staff-trainer-ranges button.primary{background:#416dba;color:white;border-color:#416dba}#grand-staff-trainer-ranges label{display:block;font-size:12px;margin-bottom:5px}#grand-staff-trainer-ranges select{width:100%;font-size:14px}#grand-staff-trainer-ranges #music{background:white;border:1px solid #d4d9e0;border-radius:12px;overflow:hidden}#grand-staff-trainer-ranges svg{display:block;width:100%;height:auto}#grand-staff-trainer-ranges .nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}#grand-staff-trainer-ranges .nav input{width:65px;text-align:center;padding:7px}#grand-staff-trainer-ranges #answer{text-align:center;min-height:82px;padding:18px 8px;border:1px solid #d4d9e0;border-radius:10px;background:white;font-weight:bold}#grand-staff-trainer-ranges #score{font-size:12px;color:#667085}#grand-staff-trainer-ranges [hidden]{display:none!important}#grand-staff-trainer-ranges .tabs{grid-template-columns:repeat(4,minmax(0,1fr))}#grand-staff-trainer-ranges .tabs button{padding:10px 4px}#grand-staff-trainer-ranges .settings{grid-template-columns:1fr 1fr}#grand-staff-trainer-ranges .settings #keybox{grid-column:1/-1}#grand-staff-trainer-ranges .settings details{grid-column:1/-1}#grand-staff-trainer-ranges summary{padding:8px 0;color:#475467;font-size:13px}#grand-staff-trainer-ranges .details-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:4px}#grand-staff-trainer-ranges .nav{flex-wrap:wrap}#grand-staff-trainer-ranges .nav input{width:95px;max-width:100%}#grand-staff-trainer-ranges .nav .number{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center;flex:1;min-width:100px}#grand-staff-trainer-ranges .nav button{padding:9px}#grand-staff-trainer-ranges .answer-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;text-align:left;margin:4px 0}#grand-staff-trainer-ranges .answer-row b{min-width:24px;color:#416dba}#grand-staff-trainer-ranges .answer-row span{font-weight:500}#grand-staff-trainer-ranges .answer-row small{font-weight:400}#grand-staff-trainer-ranges .answer-row+.answer-row{border-top:1px solid #e4e7ec;padding-top:7px}
+#grand-staff-trainer-ranges .settings #clefbox{grid-area:1/1/2/2}#grand-staff-trainer-ranges .settings #keybox{grid-area:1/2/2/3}#grand-staff-trainer-ranges .settings #kindbox{grid-column:1/-1}
+
+#grand-staff-trainer-ranges .tabs button{font-size:13px;line-height:1.5;white-space:nowrap}#grand-staff-trainer-ranges .settings #keybox{grid-area:1/2/2/3}#grand-staff-trainer-ranges .answer-row{justify-content:space-between}#grand-staff-trainer-ranges .answer-row span{flex:1}#grand-staff-trainer-ranges #jump{width:140px}#grand-staff-trainer-ranges .hint{font-size:12px;color:#667085;margin-top:4px}#grand-staff-trainer-ranges #answer{font-size:15px}#grand-staff-trainer-ranges button:focus-visible,#grand-staff-trainer-ranges select:focus-visible,#grand-staff-trainer-ranges input:focus-visible{outline:2px solid #416dba;outline-offset:2px}
+
+#grand-staff-trainer-ranges .range-group{margin:12px 0}
+#grand-staff-trainer-ranges .range-tabs{margin:4px 0}
+#grand-staff-trainer-ranges .settings #keybox{grid-area:auto;grid-column:1/-1}
+#grand-staff-trainer-ranges .settings #kindbox{grid-area:auto;grid-column:1/-1}
+#grand-staff-trainer-ranges .nav .number{min-width:0}
+#grand-staff-trainer-ranges .nav{flex-wrap:nowrap}
+#grand-staff-trainer-ranges #jump{width:90px}
+#grand-staff-trainer-ranges .nav button{white-space:nowrap}
+#grand-staff-trainer-ranges .range-group .hint{text-align:center}
+</style>
+<div id="grand-staff-trainer-ranges"><main><h1>譜読みトレーニング(両手)</h1><small>GRAND STAFF READING TRAINER · Ver.1.0</small><div class="tabs" aria-label="左右の音数"><button data-mode="11" class="active">右1・左1</button><button data-mode="21">右2・左1</button><button data-mode="12">右1・左2</button><button data-mode="22">右2・左2</button></div><div class="range-group"><label>音域</label><div class="tabs range-tabs" aria-label="音域"><button type="button" data-range="1" class="active" aria-pressed="true">音域1</button><button type="button" data-range="2" aria-pressed="false">音域2</button><button type="button" data-range="3" aria-pressed="false">音域3</button><button type="button" data-range="4" aria-pressed="false">音域4</button></div><div class="hint" id="rangehint" aria-live="polite"></div></div><div class="settings"><div id="keybox"><label for="key">キー</label><select id="key"></select></div><div id="kindbox"><label for="kind">練習内容</label><select id="kind"><option value="single">単体</option><option value="phrase">4連続フレーズ</option><option value="step">4連続フレーズ・順次進行</option></select></div></div><div id="music"></div><div class="nav"><button id="prev">‹ 前へ</button><div class="number"><input id="jump" type="number" min="1" aria-label="問題番号"><span id="score"></span></div><button id="next">次へ ›</button></div><div id="answer" aria-live="polite"></div><div class="actions"><button id="reveal" class="primary">答えを見る</button><button id="random">ランダムに1問</button></div></main>
+<script>
+(()=>{
+const root=document.getElementById('grand-staff-trainer-ranges'),$=id=>root.querySelector('#'+id),letters='CDEFGAB',natural=[0,2,4,5,7,9,11],keys=['C','Db','D','Eb','E','F','F#','G','Ab','A','Bb','B'],sigs=[0,-5,2,-3,4,-1,6,1,-4,3,-2,5],major=[0,2,4,5,7,9,11];
+const mod=(a,b)=>((a%b)+b)%b,pretty=s=>s.replaceAll('#','♯').replaceAll('b','♭');
+function note(d,m){let l=mod(d,7),o=Math.floor(d/7),a=m-(12*(o+1)+natural[l]);return {d,m,a,name:letters[l]+(a>0?'#'.repeat(a):'b'.repeat(-a)),o}}
+function scale(k,oct){let l=letters.indexOf(k[0]),m=12*(oct+1)+natural[l]+(k[1]==='#'?1:k[1]==='b'?-1:0);return i=>note(oct*7+l+i,m+12*Math.floor(i/7)+major[mod(i,7)])}
+$('key').innerHTML=keys.map(k=>'<option value="'+k+'">'+pretty(k)+' major</option>').join('');
+let mode='11',range='1',idx=0,total=0,shown=false,r=[],l=[],rp=[],lp=[],kind='single';
+function hand(k,oct,count){const s=scale(k,oct);let result=[];for(let i=0;i<8;i++){if(count===1)result.push([s(i)]);else for(let j=i+2;j<8;j++)result.push([s(i),s(j)])}return result}
+function paths(p){const ns=p.map(a=>p.map((b,j)=>({b,j})).filter(({b})=>b.every((n,i)=>Math.abs(n.d-a[i].d)===1)).map(({j})=>j));let out=[];function walk(seq){if(seq.length===4){out.push(seq);return}for(const n of ns[seq.at(-1)])walk([...seq,n])}for(let i=0;i<p.length;i++)walk([i]);return out}
+function build(){let k=$('key').value,[ro,lo]=({1:[4,3],2:[4,2],3:[5,3],4:[5,2]})[range];kind=$('kind').value;r=hand(k,ro,+mode[0]);l=hand(k,lo,+mode[1]);if(kind==='step'){rp=paths(r);lp=paths(l);total=rp.length*lp.length}else total=(r.length*l.length)**(kind==='phrase'?4:1);$('rangehint').textContent='右手 '+pretty(k)+ro+'〜'+pretty(k)+(ro+1)+' ／ 左手 '+pretty(k)+lo+'〜'+pretty(k)+(lo+1);idx=0;render()}
+function questionAt(i){if(kind==='step'){const a=rp[Math.floor(i/lp.length)],b=lp[i%lp.length];return a.map((v,j)=>[r[v],l[b[j]]])}let out=[],radix=r.length*l.length;for(let p=0;p<(kind==='phrase'?4:1);p++){let v=i%radix;out.unshift([r[Math.floor(v/l.length)],l[v%l.length]]);i=Math.floor(i/radix)}return out}
+const line=(x,y,x2,y2,w=1.3)=>'<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="#172b40" stroke-width="'+w+'"/>';
+const txt=(x,y,s,size)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="#172b40" font-family="serif">'+s+'</text>';
+function render(){shown=false;const q=questionAt(idx),k=$('key').value,sig=sigs[keys.indexOf(k)];$('score').textContent=' / '+total.toLocaleString('ja-JP');$('jump').value=idx+1;$('jump').max=total;$('answer').textContent='右手・左手の音名を考えてください';$('reveal').textContent='答えを見る';
+let svg='<svg viewBox="0 -48 560 444" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="大譜表（ト音記号・ヘ音記号）">';
+const bases=[30,18],bottoms=[140,324];svg+=line(18,68,18,324,1.7)+line(542,68,542,324,1.4);svg+='<path d="M14 68 C-1 88 10 157 3 196 C10 235 -1 304 14 324 C6 301 18 233 8 196 C18 158 6 91 14 68Z" fill="#172b40"/>';
+for(let h=0;h<2;h++){let base=bases[h],bottom=bottoms[h],yy=d=>bottom-(d-base)*9;for(let i=0;i<5;i++)svg+=line(18,bottom-i*18,542,bottom-i*18);
+if(h===0){svg+='<g transform="translate(43 '+(bottom-18)+') scale(0.83)" fill="none" stroke="#172b40" stroke-width="3.5" stroke-linecap="round"><path d="M 2 43 C 18 50 22 35 18 19 L -1 -49 C -9 -80 13 -93 13 -69 C 13 -51 -15 -29 -20 -12 C -32 22 15 32 23 9 C 30 -14 2 -24 -7 -7 C -12 2 -5 10 2 11"/><circle cx="2" cy="43" r="4" fill="#172b40"/></g>'}else{svg+='<g transform="translate(0 '+(bottom-155)+')" fill="#172b40"><path d="M29 101 C20 81 48 71 58 89 C72 114 39 135 25 141 C48 124 58 101 48 91 C41 84 33 90 37 98 Z"/><circle cx="31" cy="97" r="7"/><circle cx="66" cy="92" r="3"/><circle cx="66" cy="110" r="3"/></g>'}
+let positions=h===0?(sig>0?[38,35,39,36,33,37,34]:[34,37,33,36,32,35,31]):(sig>0?[24,21,25,22,19,23,20]:[20,23,19,22,18,21,24]);for(let i=0;i<Math.abs(sig);i++)svg+=txt(85+i*17,yy(positions[i])+(sig>0?8:3),sig>0?'♯':'♭',27);
+let start=105+Math.abs(sig)*17;q.forEach((pair,i)=>{const ns=pair[h],x=q.length===1?(start+540)/2:start+30+i*(510-start-30)/3,down=(ns[0].d+ns.at(-1).d)/2>=base+4;
+for(const n of ns){let y=yy(n.d);for(let d=base-2;d>=n.d;d-=2)svg+=line(x-14,yy(d),x+14,yy(d));for(let d=base+10;d<=n.d;d+=2)svg+=line(x-14,yy(d),x+14,yy(d));svg+='<ellipse cx="'+x+'" cy="'+y+'" rx="10" ry="6.4" transform="rotate(-18 '+x+' '+y+')" fill="#172b40"/>'}
+let stem=x+(down?-9:9);svg+=line(stem,yy(down?ns.at(-1).d:ns[0].d),stem,yy(down?ns[0].d:ns.at(-1).d)+(down?35:-35),2)
+})}
+$('music').innerHTML=svg+'</svg>'}
+function reveal(){shown=!shown;const out=$('answer');out.replaceChildren();if(!shown){out.textContent='右手・左手の音名を考えてください'}else questionAt(idx).forEach((pair,i)=>{let row=document.createElement('div');row.className='answer-row';if(kind!=='single'){let b=document.createElement('b');b.textContent=(i+1)+'.';row.append(b)}for(let h=0;h<2;h++){let s=document.createElement('span');s.textContent=(h===0?'右手：':'左手：')+pair[h].map(n=>pretty(n.name)+n.o).join('・');row.append(s)}out.append(row)});$('reveal').textContent=shown?'答えを隠す':'答えを見る'}
+function move(n){idx=mod(n,total);render()}
+root.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;root.querySelectorAll('[data-mode]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});build()});
+root.querySelectorAll('[data-range]').forEach(b=>b.onclick=()=>{range=b.dataset.range;root.querySelectorAll('[data-range]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});build()});for(const id of ['key','kind'])$(id).onchange=build;$('reveal').onclick=reveal;$('next').onclick=()=>move(idx+1);$('prev').onclick=()=>move(idx-1);$('random').onclick=()=>move(total>1?idx+1+Math.floor(Math.random()*(total-1)):0);$('jump').onchange=()=>move(Math.max(0,Math.min(total-1,Math.floor(Number($('jump').value)||1)-1)));root.querySelector('[data-mode="11"]').click();
+})();
+</script></div>
+
+</body>
+</html>
